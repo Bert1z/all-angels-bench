@@ -1,0 +1,37 @@
+{
+  "query": "我将提供一个 JSON 字典，其中描述了一个选择题或 QA 题的内容。\n你的任务是判断该问题涉及到我提供的体系中的哪些标签。\n\n具体要求如下：\n1. **标签选择**：\n   - 每个标签属于一个特定的分类（如 `scence`, `dimension`, `modality` 等）。\n   - 标签体系的某些节点包含 `{}` 中的具体子项。在打标签时，你可以选择带上 `{}` 中的子项，也可以不带。\n   - 如果 `{}` 中需要选择多项，请用 `|` 连接，例如`{color|distance}`。\n   - 你可以在标签后添加方括号`[]`，在`[]`中附带不属于我提供的体系中的子项，你只有在这里可以写不属于我提供的评估体系的内容，其他内容必须和评估体系完全一致。\n\n2. **标签一致性**：\n   - 你返回的标签必须与我提供的体系中的叶子节点完全一致（方括号中的内容可选择性携带）。\n   - 确保返回的标签结构符合体系要求。\n\n以下是我提供的标签体系：\n{\"CASE分析-辅助体系\": {\"scence\": {\"室内\": \"Indoor{Office|Kitchen|Bedroom|LivingRoom|Bathroom}\", \"户外\": \"Outdoor\", \"驾驶与交通\": \"Outdoor-DriveAndTraffic\"}, \"dimension\": {\"2D(不涉及深度信息）\": \"2D\", \"3D（涉及深度信息）\": \"3D\"}, \"modality\": {\"图片（单图）\": \"IMG(Si)\", \"图片（多图）\": \"IMG(Multi)\", \"视频\": \"Video\"}, \"numeric\": {\"绝对数值\": \"Numeric(ABS)\", \"相对数值\": \"Numeric(REL)\", \"数值范围\": \"Range Estimation\"}, \"relationship\": {\"相对关系\": \"Relative\", \"拓扑关系\": \"Topological\", \"因果关系\": \"Causal\"}, \"tasks\": {\"物体识别\": \"Object Recognition\", \"文字识别\": \"Text Recognition\", \"空间理解与推理\": \"Spatial U&R\", \"意图推理\": \"Dynamic Reasoning\", \"未来预测\": \"Further Predict\", \"物体属性推理\": \"Object Attribute Reasoning{color|heading|shape|length|width|hight|distance}\"}}}请请以json格式返回，返回的示例如下:\n```json\n{\n    \"scence\": [\"indoor\"],\n    \"dimension\": [\"2D\"],\n    \"modality\": [\"IMG(Si)\"],\n    \"numeric\": [\"Numeric(ABS)\"],\n    \"tasks\": [\"Text Recognition\", \"Object Attribute Reasoning{color}\"],\n    \"relationship\": [\"Topological[YOUR_TAG]\"]\n}\n请阅读我提供的信息，并且作出答案：\n{\"question\": \"<image_0>What is the relation between the stove and the sink?\", \"choices\": [\"They are far apart from each other.\", \"The sink is inside the stove.\", \"The stove is on top of the sink.\", \"The sink is next to the stove.\"], \"answer\": []}",
+  "response": {
+    "id": "chatcmpl-B2FpnyF41csfqWxI2qrErfIR7m4Qp",
+    "object": "chat.completion",
+    "created": 1739877223,
+    "model": "gpt-4o-2024-11-20",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "根据提供的JSON问题描述，以下是问题内容的标签分析：\n\n1. **场景 (scence)**：\n   - 问题提到的是炉灶 (stove) 和水槽 (sink) 的关系。根据常识，这些物体通常出现在室内厨房环境中。\n   - 因此，场景标签为 `\"Indoor{Kitchen}\"`。\n\n2. **维度 (dimension)**：\n   - 题目没有明确提到需要涉及深度信息 (3D)，可以推断为二维 (2D) 信息。\n   - 因此，维度标签为 `\"2D\"`。\n\n3. **模态 (modality)**：\n   - 题目中提供的是一张图片 (`<image_0>`)，因此模态标签为 `\"IMG(Si)\"`。\n\n4. **数值 (numeric)**：\n   - 题目并未涉及绝对数值、相对数值或数值范围的估计。\n   - 因此，此类别无需标签。\n\n5. **关系 (relationship)**：\n   - 题目询问的是炉灶和水槽之间的空间关系，如“相隔较远”、“在旁边”、“在上面”等。\n   - 这显然涉及到 **拓扑关系** (Topological)。\n   - 因此，关系标签为 `\"Topological\"`。\n\n6. **任务 (tasks)**：\n   - 题目要求判断物体之间的空间关系，这属于 **空间理解与推理** (Spatial U&R)。\n   - 因此，任务标签为 `\"Spatial U&R\"`。\n\n综合以上分析，返回的标签为：\n```json\n{\n    \"scence\": [\"Indoor{Kitchen}\"],\n    \"dimension\": [\"2D\"],\n    \"modality\": [\"IMG(Si)\"],\n    \"numeric\": [],\n    \"tasks\": [\"Spatial U&R\"],\n    \"relationship\": [\"Topological\"]\n}\n```",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 682,
+      "completion_tokens": 411,
+      "total_tokens": 1093,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "system_fingerprint": "fp_f3927aa00d"
+  }
+}
